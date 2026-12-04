@@ -30,7 +30,7 @@ h1 span{display:inline-block;transform:rotate(-4deg);background:var(--TJ);color:
 .ages button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);max-width:1240px;margin:auto;padding:12px max(4vw,16px) 40px;align-items:start}
 .stage{display:grid;gap:16px;justify-items:center}
-.scene{width:100%;max-width:520px;aspect-ratio:5/6;perspective:1400px}
+.scene{width:100%;aspect-ratio:5/6;perspective:1400px}
 .flip{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.3,1.3,.5,1);transform-style:preserve-3d}
 .flip.back{transform:rotateY(180deg)}
 .face{position:absolute;inset:0;border-radius:22px;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:4px solid #151515;box-shadow:8px 9px 0 #151515}
@@ -51,7 +51,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp
 .seal svg{width:46%}
 .seal b{display:block;font:400 clamp(20px,4.5vw,34px)/1 "Bowlby One",sans-serif;margin-top:6px}
 .seal span{font-size:14px;font-weight:600}
-.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%;max-width:520px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%;max-width:660px}
 .big{border:3px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 20px;min-height:52px;font-weight:700;font-size:17px;box-shadow:4px 4px 0 var(--line);transition:transform .08s,box-shadow .08s}
 .big:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
 .big.go{background:var(--TJ);color:#fff;border-color:#151515;box-shadow:4px 4px 0 #151515}
@@ -68,15 +68,27 @@ aside{display:grid;gap:18px}
 .legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:6px 12px;margin-top:14px;font-size:14px}
 .legend button{display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px;border-radius:8px;text-align:left;min-height:36px}
 .legend i{width:22px;height:22px;border-radius:6px;border:2px solid #151515;flex:none}
-.timer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
-.ring{position:relative;width:120px;height:120px}
-.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring .t{position:absolute;inset:0;display:grid;place-items:center;font:400 34px/1 "Bowlby One",sans-serif;font-variant-numeric:tabular-nums}
-.ring.end .t{color:var(--TJ);animation:wob .5s ease 3}
-.tctl{display:grid;gap:10px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips button{border:2px solid var(--line);background:transparent;border-radius:999px;padding:6px 12px;min-height:40px;font-weight:600}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) clamp(86px,19%,130px);gap:clamp(12px,2.5vw,26px);width:100%;max-width:660px;align-items:stretch}
+.glass{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;justify-items:center;text-align:center}
+.hg{border:0;background:none;padding:0;width:100%;height:100%;min-height:200px;display:block}
+.hg svg{width:100%;height:100%;display:block;overflow:visible}
+.hg.flip svg{animation:turn .55s ease}
+@keyframes turn{from{transform:rotate(-180deg)}to{transform:rotate(0)}}
+.hg.end svg{animation:wob .5s ease 3}
+.sand{fill:#f2b632;transition:fill .3s}
+.low .sand{fill:var(--TJ)}
+.stream{stroke:#f2b632;stroke-width:3;stroke-dasharray:4 4;animation:fall .4s linear infinite;opacity:0}
+.low .stream{stroke:var(--TJ)}
+.run .stream{opacity:1}
+@keyframes fall{to{stroke-dashoffset:-8}}
+.secs{font:400 clamp(24px,4vw,34px)/1 "Bowlby One",sans-serif;font-variant-numeric:tabular-nums}
+.end .secs,.secs.end{color:var(--TJ)}
+.tbtn{width:100%;border:3px solid #151515;background:var(--D);color:#fff;border-radius:12px;min-height:46px;font-weight:700;font-size:16px;box-shadow:3px 3px 0 #151515}
+.tbtn.on{background:var(--A)}
+.chips{display:grid;gap:5px;width:100%}
+.chips button{border:2px solid var(--line);background:transparent;border-radius:999px;padding:3px 6px;min-height:36px;font-weight:600;font-size:14px;white-space:nowrap}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.glass .link{min-height:36px;padding:2px;font-size:14px}
 .teams{display:grid;gap:10px}
 .team{display:grid;grid-template-columns:14px minmax(0,1fr) auto auto auto;gap:10px;align-items:center;background:var(--bg);border-radius:14px;padding:8px 10px}
 .team i{width:14px;height:40px;border-radius:5px;background:var(--c)}
@@ -86,10 +98,10 @@ aside{display:grid;gap:18px}
 .trow{display:flex;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}
 .link{border:0;background:none;text-decoration:underline;padding:8px 4px;font-weight:600;min-height:44px}
 footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 28px;font-size:13px;color:color-mix(in srgb,var(--ink) 60%,transparent)}
-@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}.scene{max-width:440px}}
-@media(max-width:520px){.ages{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;border-radius:16px}.ages button{padding:8px 4px;font-size:14px}.front .foot{display:none}}
-@media(max-width:420px){.die,.timer{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.legend{text-align:left}}
-@media(prefers-reduced-motion:reduce){.flip{transition:none}.cube.roll,.ring.end .t{animation:none}}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.ages{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));width:100%;border-radius:16px;gap:2px}.ages button{padding:8px 2px;font-size:13px}.word small{display:none}.row{gap:10px}.front .foot{display:none}}
+@media(max-width:420px){.die{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.legend{text-align:left}}
+@media(prefers-reduced-motion:reduce){.flip{transition:none}.cube.roll,.hg.flip svg,.hg.end svg,.stream{animation:none}}
 </style>
 </head>
 <body>
@@ -100,23 +112,54 @@ footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 28px;font-size:13px;
     <button data-t="petits">3–6 ans</button>
     <button data-t="moyens">7–10 ans</button>
     <button data-t="grands">11–14 ans</button>
+    <button data-t="adultes">18–60 ans</button>
     <button data-t="mix">Mélange</button>
   </div>
 </header>
 
 <main>
   <section class="stage">
+    <div class="duo">
     <div class="scene">
-      <div class="flip" id="flip">
-        <div class="face front" id="front" aria-live="polite"></div>
-        <div class="face backf" aria-hidden="true">
-          <div class="seal">
-            <div>
-              <svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-35 50 50)"><rect x="18" y="40" width="58" height="20" fill="#ffd100" stroke="#151515" stroke-width="4"/><rect x="18" y="40" width="58" height="7" fill="#fff3a0"/><rect x="6" y="40" width="14" height="20" rx="4" fill="#ff8fb0" stroke="#151515" stroke-width="4"/><path d="M76 40 L96 50 L76 60 Z" fill="#f2cf9c" stroke="#151515" stroke-width="4" stroke-linejoin="round"/><path d="M89 46.5 L96 50 L89 53.5 Z" fill="#151515"/></g></svg>
-              <b>Dessine-moi !</b>
-              <span>Touchez pour voir la carte</span>
+        <div class="flip" id="flip">
+          <div class="face front" id="front" aria-live="polite"></div>
+          <div class="face backf" aria-hidden="true">
+            <div class="seal">
+              <div>
+                <svg viewBox="0 0 100 100" aria-hidden="true"><g transform="rotate(-35 50 50)"><rect x="18" y="40" width="58" height="20" fill="#ffd100" stroke="#151515" stroke-width="4"/><rect x="18" y="40" width="58" height="7" fill="#fff3a0"/><rect x="6" y="40" width="14" height="20" rx="4" fill="#ff8fb0" stroke="#151515" stroke-width="4"/><path d="M76 40 L96 50 L76 60 Z" fill="#f2cf9c" stroke="#151515" stroke-width="4" stroke-linejoin="round"/><path d="M89 46.5 L96 50 L89 53.5 Z" fill="#151515"/></g></svg>
+                <b>Dessine-moi !</b>
+                <span>Touchez pour voir la carte</span>
+              </div>
             </div>
           </div>
+        </div>
+      </div>
+      <div class="glass" id="glass">
+        <button class="hg" id="hg" aria-label="Retourner le sablier">
+          <svg viewBox="0 0 100 210" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <defs>
+              <clipPath id="cTop"><path d="M22 22 H78 C78 62 56 88 52 104 H48 C44 88 22 62 22 22Z"/></clipPath>
+              <clipPath id="cBot"><path d="M48 106 H52 C56 122 78 148 78 188 H22 C22 148 44 122 48 106Z"/></clipPath>
+              <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#9ad" stop-opacity=".25"/></linearGradient>
+            </defs>
+            <rect class="sand" id="sTop" x="0" y="40" width="100" height="70" clip-path="url(#cTop)"/>
+            <rect class="sand" id="sBot" x="0" y="188" width="100" height="0" clip-path="url(#cBot)"/>
+            <line class="stream" id="stream" x1="50" y1="104" x2="50" y2="186"/>
+            <path d="M22 20 H78 C78 62 56 88 52 105 C56 122 78 148 78 190 H22 C22 148 44 122 48 105 C44 88 22 62 22 20Z" fill="url(#gl)" stroke="var(--line)" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M30 34 C31 56 40 72 46 84" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+            <rect x="8" y="6" width="84" height="15" rx="5" fill="var(--TJ)" stroke="#151515" stroke-width="3.5"/>
+            <rect x="8" y="189" width="84" height="15" rx="5" fill="var(--TJ)" stroke="#151515" stroke-width="3.5"/>
+            <rect x="11" y="20" width="6" height="170" fill="var(--O)" stroke="#151515" stroke-width="3"/>
+            <rect x="83" y="20" width="6" height="170" fill="var(--O)" stroke="#151515" stroke-width="3"/>
+          </svg>
+        </button>
+        <div style="display:grid;gap:8px;width:100%;justify-items:center">
+          <div class="secs" id="secs">60</div>
+          <button class="tbtn" id="tgo">Go !</button>
+          <div class="chips" id="durs" role="group" aria-label="Durée">
+            <button data-s="30">30 s</button><button data-s="60">1 min</button><button data-s="90">1 min 30</button>
+          </div>
+          <button class="link" id="treset">Remettre</button>
         </div>
       </div>
     </div>
@@ -124,7 +167,7 @@ footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 28px;font-size:13px;
       <button class="big go" id="draw">Nouvelle carte</button>
       <button class="big" id="hide">Cacher la carte</button>
     </div>
-    <p class="hint">Seul le dessinateur regarde la carte. Lancez le dé pour savoir quelle couleur dessiner, puis retournez le sablier. Pas de lettres, pas de chiffres, pas de paroles !</p>
+    <p class="hint">Seul le dessinateur regarde la carte. Lancez le dé pour savoir quelle couleur dessiner, puis touchez le sablier pour lancer le temps. Pas de lettres, pas de chiffres, pas de paroles !</p>
   </section>
 
   <aside>
@@ -138,25 +181,6 @@ footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 28px;font-size:13px;
     </div>
 
     <div class="panel">
-      <h2>Le sablier</h2>
-      <div class="timer">
-        <div class="ring" id="ring">
-          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="color-mix(in srgb,currentColor 15%,transparent)" stroke-width="12"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--A)" stroke-width="12" stroke-linecap="round" pathLength="100" stroke-dasharray="100 100"/></svg>
-          <div class="t" id="secs">60</div>
-        </div>
-        <div class="tctl">
-          <div class="chips" id="durs" role="group" aria-label="Durée">
-            <button data-s="30">30 s</button><button data-s="60">1 min</button><button data-s="90">1 min 30</button>
-          </div>
-          <div class="btns" style="justify-content:flex-start">
-            <button class="big" id="tgo">Retourner</button>
-            <button class="link" id="treset">Remettre</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="panel">
       <h2>Les équipes</h2>
       <div class="teams" id="teams"></div>
       <div class="trow">
@@ -166,7 +190,7 @@ footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 28px;font-size:13px;
     </div>
   </aside>
 </main>
-<footer>Jeu de dessin inspiré des jeux de société des années 90 · mots choisis pour les enfants de 3 à 14 ans, avec des héros et objets récents (repérés « nouveau »).</footer>
+<footer>Jeu de dessin inspiré des jeux de société des années 90 · mots choisis pour être dessinables, de 3 à 60 ans, avec des héros et objets récents (repérés « nouveau »).</footer>
 
 <script>
 {
@@ -180,28 +204,35 @@ const CATS=[
 // "*" devant un mot = nouveauté récente
 const W={
 petits:{
- P:['Bluey','Pikachu','Peppa Pig','*Stitch','Elsa la reine des neiges','Mario','Chase de la Pat’Patrouille','T’choupi','Spidey','Simba','Hello Kitty','une licorne','un dinosaure','un chat','un chien','un lapin','une girafe','un éléphant','un poisson','un papillon','un pingouin','une vache','un escargot','le Père Noël','un pirate','une princesse','un pompier','un dragon','la plage','la piscine','la ferme','le zoo','*Labubu'],
- O:['une tablette','un téléphone','un ballon','une glace','un gâteau d’anniversaire','une trottinette','un vélo','un doudou','*un pop-it','une banane','un ours en peluche','un avion','une fusée','un parapluie','une chaussure','des lunettes','une pizza','une sucette','des bulles de savon','une voiture de police','un toboggan','un casque audio','un sapin de Noël','un train','un robot','une couronne','une lampe de poche','une brosse à dents','une pomme','un bonnet'],
+ P:['Bluey','Pikachu','Peppa Pig','*Stitch','Elsa la reine des neiges','Mario','Chase de la Pat’Patrouille','T’choupi','Spidey','Simba','Hello Kitty','*Labubu','une licorne','un dinosaure','un chat','un chien','un lapin','une girafe','un éléphant','un poisson','un papillon','un pingouin','une vache','un escargot','le Père Noël','un pirate','une princesse','un pompier','un dragon','la plage','la piscine','la ferme'],
+ O:['une tablette','un téléphone','un ballon','une glace','un gâteau d’anniversaire','une trottinette','un vélo','un doudou','*un pop-it','une banane','un ours en peluche','un avion','une fusée','un parapluie','une chaussure','des lunettes','une pizza','une sucette','des bulles de savon','une voiture de police','un toboggan','un casque audio','un sapin de Noël','un train','une couronne','une lampe de poche','une brosse à dents','une pomme','un bonnet'],
  A:['sauter','dormir','manger','nager','danser','pleurer','rire','faire un câlin','se brosser les dents','faire du vélo','souffler les bougies','applaudir','courir','se cacher','bâiller','faire coucou','prendre un bain','chanter','sauter dans les flaques','faire un bisou','se laver les mains','marcher comme un canard','faire la sieste','lancer une balle'],
- D:['un arc-en-ciel','un anniversaire','la nuit','l’hiver','avoir peur','être en colère','la pluie','un cauchemar','la fête','avoir chaud','un secret','la musique','le vent','avoir sommeil','être content','la neige','le soleil qui se couche'],
+ D:['un arc-en-ciel','un anniversaire','la nuit','avoir peur','être en colère','la pluie','un cauchemar','avoir chaud','avoir froid','le vent','avoir sommeil','être content','la neige','le coucher de soleil','un orage','avoir mal au ventre'],
  TJ:['un bonhomme de neige','une tortue','un crocodile','une citrouille','une maison','un bateau','une étoile','une voiture','une fleur','un serpent','un hérisson','une baleine','un cupcake','une sorcière','un fantôme','un château','une araignée','une coccinelle']
 },
 moyens:{
  P:['un Creeper de Minecraft','*Steve du film Minecraft','Sonic','Spider-Man','Mercredi Addams','Vaiana','*Anxiété de Vice-Versa 2','Groot','Grogu (bébé Yoda)','Kirby','Olaf','Kung Fu Panda','un Minion','Kylian Mbappé','Astérix','*Judy Hopps de Zootopie 2','*Roz du Robot Sauvage','Krokmou le dragon','*les Schtroumpfs','un imposteur d’Among Us','la tour Eiffel','un parc d’attractions','un château fort','un axolotl','*un capybara','un requin','une pieuvre','un loup','un panda roux','*Labubu','*la Phryge des JO de Paris'],
- O:['une console de jeux','une manette','*un casque de réalité virtuelle','un drone','*une trottinette électrique','des écouteurs sans fil','une montre connectée','du slime','un hand spinner','un Rubik’s cube','un appareil photo instantané','un skateboard','un trampoline','*une raquette de padel','une gourde','un cartable','des Lego','un ballon de foot','*une friteuse sans huile','*un robot aspirateur','un chargeur','une tente','une boussole','un micro de karaoké','une perche à selfie','une lampe torche frontale','un QR code'],
+ O:['une console de jeux','une manette','*un casque de réalité virtuelle','un drone','*une trottinette électrique','des écouteurs sans fil','une montre connectée','du slime','un hand spinner','un Rubik’s cube','un appareil photo instantané','un skateboard','un trampoline','*une raquette de padel','une gourde','un cartable','des Lego','un ballon de foot','*une friteuse sans huile','*un robot aspirateur','un chargeur','une tente','une boussole','un micro de karaoké','une perche à selfie','une lampe frontale'],
  A:['faire un selfie','jouer à la console','faire du skate','faire un check','envoyer un message','faire du trampoline','construire un bonhomme de neige','marquer un but','faire la roue','pêcher','camper','faire des crêpes','jongler','se déguiser','faire du roller','chuchoter','glisser sur une peau de banane','plonger','*faire la danse de Mercredi','passer en appel vidéo','faire un château de sable','gagner une médaille','faire une bataille de boules de neige','miner dans Minecraft'],
- D:['le Wi-Fi','recharger la batterie','un youtubeur','*les Jeux olympiques','un emoji','un mot de passe','le réchauffement climatique','une panne de courant','le recyclage','un mème','la gravité','un écho','une éclipse','les grandes vacances','la Coupe du monde','un tremblement de terre','avoir le hoquet','un jeu vidéo'],
- TJ:['un robot','une fusée','un volcan','un pirate','une sirène','un astronaute','un monstre','une montgolfière','un super-héros','un ninja','une pizza','un dinosaure','un cactus','une soucoupe volante','un hamburger','un chevalier','*un capybara','un panda']
+ D:['le Wi-Fi','une batterie vide','un youtubeur','*les Jeux olympiques','un emoji','un mot de passe','la banquise qui fond','une panne de courant','le recyclage','un fou rire','avoir le vertige','un écho','une éclipse','les grandes vacances','la Coupe du monde','un tremblement de terre','avoir le hoquet','un jeu vidéo'],
+ TJ:['un robot','une fusée','un volcan','un pirate','une sirène','un astronaute','un monstre','une montgolfière','un super-héros','un ninja','une pizza','un dinosaure','un cactus','une soucoupe volante','un hamburger','un chevalier','un panda','une pieuvre géante']
 },
 grands:{
- P:['Mercredi Addams','*Onze de Stranger Things','*les Huntrix de KPop Demon Hunters','Miles Morales (Spider-Man)','*Labubu','Barbie','Kylian Mbappé','*Léon Marchand','Antoine Dupont','le Mont-Saint-Michel','*Notre-Dame de Paris rénovée','les pyramides d’Égypte','la statue de la Liberté','Lionel Messi','Luffy de One Piece','Naruto','Goku','*Elphaba de Wicked','Link de Zelda','*Tralalero Tralala','un axolotl','*un capybara','Venom','un Squishmallow','la Grande Muraille de Chine','*la vasque olympique de Paris'],
- O:['*un smartphone pliable','*un casque de réalité virtuelle','un drone','des écouteurs sans fil','*une trottinette électrique','*la Nintendo Switch 2','un ring light','*un porte-clés Labubu','une montre connectée','une enceinte Bluetooth','une batterie externe','une voiture électrique','une tablette graphique','*une imprimante 3D','*le chocolat de Dubaï','un bubble tea','des ramen','des sushis','*un poke bowl','des Crocs','un sweat à capuche','un appareil dentaire','une manette de jeu','une carte Pokémon brillante','une gourde isotherme'],
- A:['faire un live','streamer un jeu','liker une photo','scroller sur son téléphone','faire un unboxing','*jouer au padel','*faire du breakdance','faire du parkour','tourner une vidéo pour les réseaux','perdre le Wi-Fi','faire un speedrun','recevoir une notification','faire du surf','marquer un panier à trois points','réviser le brevet','rater le bus','faire un dab','prendre une photo de son repas','gagner une partie','se faire spoiler','mettre son casque VR','faire une chorégraphie'],
- D:['*l’intelligence artificielle','un réseau social','un influenceur','le mode avion','une fake news','*le métavers','un algorithme','*l’Italian brainrot','un spoiler','un battle de rap','un bug','la flamme olympique','*la canicule','le cloud','un podcast','*la réalité augmentée','un PNJ','un easter egg','être gênant (cringe)','une série en streaming','le harcèlement en ligne','la batterie à 1 %'],
- TJ:['un zombie','un selfie de groupe','un jeu vidéo de foot','un vampire','un concert','une fusée SpaceX','un robot humanoïde','un tsunami','un manga','un escape game','un parc aquatique','une montagne russe','*un capybara dans un bain','un astronaute sur Mars','un food truck','une licorne gonflable','*une bataille de K-pop','un lama']
+ P:['Mercredi Addams','*Onze de Stranger Things','*les Huntrix de KPop Demon Hunters','Miles Morales (Spider-Man)','*Labubu','Barbie','Kylian Mbappé','*Léon Marchand','Antoine Dupont','le Mont-Saint-Michel','*Notre-Dame de Paris rénovée','les pyramides d’Égypte','la statue de la Liberté','Lionel Messi','Luffy de One Piece','Naruto','Goku','*Elphaba de Wicked','Link de Zelda','*Tralalero Tralala (le requin en baskets)','un axolotl','*un capybara','un Squishmallow','la Grande Muraille de Chine','*la vasque olympique de Paris'],
+ O:['*un smartphone pliable','*un casque de réalité virtuelle','un drone','des écouteurs sans fil','*une trottinette électrique','*la Nintendo Switch 2','un ring light','*un porte-clés Labubu','une montre connectée','une enceinte Bluetooth','une batterie externe','une voiture électrique','*une imprimante 3D','*le chocolat de Dubaï','un bubble tea','des ramen','des sushis','*un poke bowl','des Crocs','un sweat à capuche','un appareil dentaire','une manette de jeu','une carte Pokémon brillante','une gourde isotherme'],
+ A:['faire un live','streamer un jeu','liker une photo','scroller sur son téléphone','faire un unboxing','*jouer au padel','*faire du breakdance','faire du parkour','tourner une vidéo pour les réseaux','perdre le Wi-Fi','recevoir une notification','faire du surf','marquer un panier à trois points','réviser le brevet','rater le bus','faire un dab','photographier son assiette','bâiller en cours','mettre son casque VR','faire une chorégraphie','se faire piquer par un moustique','faire un speedrun'],
+ D:['*un robot qui parle (IA)','un like','un influenceur','le mode avion','un écran cassé','un battle de rap','un bug','la flamme olympique','*la canicule','un podcast','être gênant (cringe)','regarder une série en streaming','la batterie à 1 %','un mot de passe oublié','un colis livré par drone','le décalage horaire','un embouteillage','un selfie raté'],
+ TJ:['un zombie','un selfie de groupe','un vampire','un concert','une fusée','un robot humanoïde','un tsunami','un manga','un escape game','un parc aquatique','une montagne russe','*un capybara dans un bain','un astronaute sur Mars','un food truck','une licorne gonflable','*une star de K-pop','un lama','un skatepark']
+},
+adultes:{
+ P:['Dark Vador','le Joker','Shrek','Harry Potter','Obélix','la Joconde','Napoléon','Zinédine Zidane','*Teddy Riner','*Céline Dion sur la tour Eiffel','*le garde masqué de Squid Game','*Barbie et Ken','Rocky','le Petit Prince','Indiana Jones','Mary Poppins','la tour de Pise','Venise et ses gondoles','la pyramide du Louvre','un livreur à vélo','un DJ','un coach sportif','un sumo','un flamant rose','un paresseux','*un capybara','un camping','une salle de sport','un open space','Las Vegas'],
+ O:['*une friteuse sans huile','une machine à café à capsules','un vinyle','*une raquette de padel','*un vélo électrique','*une trottinette électrique','*un robot aspirateur','*une tondeuse robot','une voiture électrique en charge','une montre connectée','une raclette','un barbecue','une plancha','un croissant','une baguette','un spritz','un tire-bouchon','une cocotte-minute','*une carte bancaire sans contact','un code QR','un paddle','un hamac','un camping-car','des Crocs','un tote bag','un sac banane','une cravate','des talons aiguilles','une poussette','un caddie'],
+ A:['*faire du télétravail','être en visio sans pantalon','chercher ses clés','rater son train','faire la queue','monter un meuble en kit','faire un footing','faire du yoga','prendre l’apéro en terrasse','tondre la pelouse','dormir devant la télé','faire un créneau','courir après le bus','danser le madison','trinquer','faire la grasse matinée','*regarder une série d’une traite','*swiper sur une appli de rencontre','faire un pique-nique','jardiner','repasser une chemise','*faire du paddle','changer une couche','déménager un canapé'],
+ D:['*le télétravail','un lundi matin','un embouteillage','*l’inflation','les soldes','*une réunion qui aurait pu être un mail','une panne de réveil','le décalage horaire','un dégât des eaux','*le Black Friday','un déménagement','la retraite','un mariage','un enterrement de vie de garçon','les impôts','un PV de stationnement','la calvitie','*une IA qui dessine à ta place','un mot de passe oublié','la crise de la quarantaine','les bouchons du 15 août','une belle-mère'],
+ TJ:['une raclette','un mariage','un barbecue','une licorne gonflable','la tour Eiffel','un festival de musique','un cocktail','un camping-car','un karaoké','un escape game','un sapin de Noël','une montgolfière','une moto','un apéro','un dinosaure','un pirate','une piscine à débordement','un food truck']
 }
 };
-const AGE={petits:'3–6 ans',moyens:'7–10 ans',grands:'11–14 ans',mix:'Mélange'};
+const AGE={petits:'3–6 ans',moyens:'7–10 ans',grands:'11–14 ans',adultes:'18–60 ans',mix:'Mélange'};
 const COLS=['var(--P)','var(--O)','var(--A)','var(--D)','var(--TJ)','#8a4fff'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -209,7 +240,7 @@ let S, decks={}, beep=null;
 
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function pick(tier,k){
-  const t=tier==='mix'?['petits','moyens','grands'][Math.floor(Math.random()*3)]:tier;
+  const T=Object.keys(W);const t=tier==='mix'?T[Math.floor(Math.random()*T.length)]:tier;
   const id=t+k;
   if(!decks[id]||!decks[id].length) decks[id]=shuffle(W[t][k].slice());
   return {w:decks[id].pop(),t};
@@ -252,17 +283,25 @@ function roll(){
 
 // Sablier
 let tick=null,left=0;
-function showTime(){$('secs').textContent=left;$('arc').setAttribute('stroke-dasharray',(left/S.dur*100)+' 100');
-  $('arc').setAttribute('stroke',left<=10?'var(--TJ)':'var(--A)')}
-function resetTimer(){clearInterval(tick);tick=null;left=S.dur;$('ring').classList.remove('end');$('tgo').textContent='Retourner';showTime();
+function showTime(){
+  const f=Math.max(0,left/S.dur), g=$('glass');
+  $('secs').textContent=left>=60?Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):left;
+  const top=104-f*66; $('sTop').setAttribute('y',top); $('sTop').setAttribute('height',110-top);
+  const bot=188-(1-f)*58; $('sBot').setAttribute('y',bot); $('sBot').setAttribute('height',188-bot+1);
+  $('stream').setAttribute('y2',bot);
+  g.classList.toggle('low',left<=10&&left<S.dur);
+  g.classList.toggle('run',!!tick&&left>0);
+}
+function resetTimer(){clearInterval(tick);tick=null;left=S.dur;$('hg').classList.remove('end');$('secs').classList.remove('end');$('tgo').textContent='Go !';$('tgo').classList.remove('on');showTime();
   document.querySelectorAll('#durs button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===S.dur))}
 function ding(){try{beep=beep||new (window.AudioContext||window.webkitAudioContext)();[0,.18,.36].forEach(d=>{const o=beep.createOscillator(),g=beep.createGain();o.frequency.value=880;o.connect(g);g.connect(beep.destination);g.gain.setValueAtTime(.2,beep.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,beep.currentTime+d+.15);o.start(beep.currentTime+d);o.stop(beep.currentTime+d+.16)})}catch(e){}}
 function toggleTimer(){
   try{beep=beep||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
-  if(tick){clearInterval(tick);tick=null;$('tgo').textContent='Reprendre';return}
-  if(left<=0)resetTimer();
-  $('tgo').textContent='Pause';
-  tick=setInterval(()=>{left--;showTime();if(left<=0){clearInterval(tick);tick=null;$('ring').classList.add('end');$('tgo').textContent='Recommencer';ding()}},1000);
+  if(tick){clearInterval(tick);tick=null;$('tgo').textContent='Reprendre';$('tgo').classList.remove('on');showTime();return}
+  if(left<=0||left===S.dur){resetTimer();const h=$('hg');h.classList.remove('flip');void h.offsetWidth;h.classList.add('flip')}
+  $('tgo').textContent='Pause';$('tgo').classList.add('on');
+  tick=setInterval(()=>{left--;showTime();if(left<=0){clearInterval(tick);tick=null;showTime();$('hg').classList.add('end');$('secs').classList.add('end');$('tgo').textContent='Encore';$('tgo').classList.remove('on');ding()}},1000);
+  showTime();
 }
 
 function start(d){
@@ -281,6 +320,7 @@ $('cube').addEventListener('click',roll);
 $('legend').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setHit(b.dataset.k)});
 $('durs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;S.dur=+b.dataset.s;resetTimer();render()});
 $('tgo').addEventListener('click',toggleTimer);
+$('hg').addEventListener('click',toggleTimer);
 $('treset').addEventListener('click',resetTimer);
 $('teams').addEventListener('click',e=>{const b=e.target.closest('.pm');if(!b)return;const t=S.teams[+b.dataset.i];t.pts=Math.max(0,t.pts+ +b.dataset.d);render()});
 $('teams').addEventListener('input',e=>{const m=e.target.id.match(/^tn(\d+)$/);if(m){S.teams[+m[1]].name=e.target.value;try{localStorage.setItem('dessine-moi',JSON.stringify({tier:S.tier,teams:S.teams,dur:S.dur}))}catch(x){}}});
