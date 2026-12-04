@@ -60,8 +60,8 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp
 .backf{transform:rotateY(180deg);background:repeating-linear-gradient(135deg,var(--P) 0 34px,var(--O) 34px 68px,var(--A) 68px 102px,var(--D) 102px 136px,var(--TJ) 136px 170px);display:grid;place-items:center;overflow:hidden}
 .seal{background:#fffdf6;border:4px solid #151515;border-radius:50%;width:70%;aspect-ratio:1;display:grid;place-items:center;text-align:center;color:#151515;box-shadow:6px 6px 0 #151515}
 .seal svg{width:46%}
-.seal b{display:block;font:400 clamp(20px,4.5vw,34px)/1 "Bowlby One",sans-serif;margin-top:6px}
-.seal span{font-size:14px;font-weight:600}
+.seal b{display:block;font:400 clamp(14px,6.5cqi,32px)/1 "Bowlby One",sans-serif;margin-top:6px}
+.seal span{display:block;font-size:13px;font-weight:600;padding:4px 12% 0;line-height:1.25}
 .btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;width:100%;max-width:660px}
 .big{border:3px solid var(--line);background:var(--bg);border-radius:14px;padding:12px 20px;min-height:52px;font-weight:700;font-size:17px;box-shadow:4px 4px 0 var(--line);transition:transform .08s,box-shadow .08s}
 .big:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--line)}
@@ -80,8 +80,8 @@ aside{display:grid;gap:18px}
 .legend button{display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px;border-radius:8px;text-align:left;min-height:36px}
 .legend i{width:22px;height:22px;border-radius:6px;border:2px solid #151515;flex:none}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) clamp(86px,19%,130px);gap:clamp(12px,2.5vw,26px);width:100%;max-width:660px;align-items:stretch}
-.glass{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:10px;justify-items:center;text-align:center}
-.hg{border:0;background:none;padding:0;width:100%;height:100%;min-height:200px;display:block}
+.glass{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.hg{border:0;background:none;padding:0;width:78%;height:clamp(96px,15vw,150px);display:block;flex:none}
 .hg svg{width:100%;height:100%;display:block;overflow:visible}
 .hg.flip svg{animation:turn .55s ease}
 @keyframes turn{from{transform:rotate(-180deg)}to{transform:rotate(0)}}
@@ -100,6 +100,11 @@ aside{display:grid;gap:18px}
 .chips button{border:2px solid var(--line);background:transparent;border-radius:999px;padding:3px 6px;min-height:36px;font-weight:600;font-size:14px;white-space:nowrap}
 .chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .glass .link{min-height:36px;padding:2px;font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:auto;padding-top:6px;width:100%}
+.ico{width:40px;height:40px;flex:none;display:grid;place-items:center;padding:0;border:3px solid #151515;border-radius:12px;background:#fff;color:#151515;box-shadow:3px 3px 0 #151515;transition:transform .08s,box-shadow .08s}
+.ico svg{width:22px;height:22px}
+.ico:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #151515}
+.ico.go{background:var(--TJ);color:#fff}
 .teams{display:grid;gap:10px}
 .team{display:grid;grid-template-columns:14px minmax(0,1fr) auto auto auto;gap:10px;align-items:center;background:var(--bg);border-radius:14px;padding:8px 10px}
 .team i{width:14px;height:40px;border-radius:5px;background:var(--c)}
@@ -172,13 +177,13 @@ footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 28px;font-size:13px;
           </div>
           <button class="link" id="treset">Remettre</button>
         </div>
+        <div class="tools">
+          <button class="ico go" id="draw" aria-label="Nouvelle carte" title="Nouvelle carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="12" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h9M14 8v6M11 11h6"/></svg></button>
+          <button class="ico" id="hide" aria-label="Cacher la carte" title="Cacher la carte"></button>
+        </div>
       </div>
     </div>
-    <div class="btns">
-      <button class="big go" id="draw">Nouvelle carte</button>
-      <button class="big" id="hide">Cacher la carte</button>
-    </div>
-    <p class="hint">Seul le dessinateur regarde la carte. Lancez le dé pour savoir quelle couleur dessiner, puis touchez le sablier pour lancer le temps. Pas de lettres, pas de chiffres, pas de paroles !</p>
+    <p class="hint">Seul le dessinateur regarde la carte (l’œil la cache, la carte rouge en tire une nouvelle). Lancez le dé pour savoir quelle couleur dessiner, puis touchez le sablier pour lancer le temps. Pas de lettres, pas de chiffres, pas de paroles !</p>
   </section>
 
   <aside>
@@ -306,6 +311,8 @@ const sketchSvg=w=>SK[w]?`<svg viewBox="0 0 120 100" fill="none" stroke="${INK}"
 const AGE={petits:'3–6 ans',moyens:'7–10 ans',grands:'11–14 ans',adultes:'18–60 ans',mix:'Mélange'};
 const COLS=['var(--P)','var(--O)','var(--A)','var(--D)','var(--TJ)','#8a4fff'];
 const BULB='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z" fill="#ffd100"/></svg>';
+const EYE='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+const EYEOFF='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7c2 0 3.7.6 5.1 1.5M22 12s-3.5 7-10 7c-2 0-3.7-.6-5.1-1.5M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/></svg>';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S, decks={}, beep=null;
@@ -331,7 +338,8 @@ function render(){
     return `<div class="row${cls}" style="--c:${c.c}"><div class="tag ${r.k}">${r.k}</div><div class="word">${esc(w)}${nw?'<span class="new">nouveau</span>':''}${S.tier==='mix'?`<small>${esc(AGE[r.t])}</small>`:`<small>${esc(c.name)}</small>`}</div>${SK[w]&&(r.t==='petits'||r.t==='moyens')?`<button class="idea" data-k="${r.k}" aria-label="Une idée pour dessiner ${esc(w)}" title="Une idée pour dessiner">${BULB}</button>`:''}</div>`}).join('')+
    `<div class="foot">P personnage · O objet · A action · D difficile · TJ tous jouent</div>`+skPanel();
   $('flip').classList.toggle('back',S.hidden);
-  $('hide').textContent=S.hidden?'Montrer la carte':'Cacher la carte';
+  const hb=$('hide'),hl=S.hidden?'Montrer la carte':'Cacher la carte';hb.setAttribute('aria-label',hl);hb.title=hl;
+  hb.innerHTML=S.hidden?EYE:EYEOFF;
   renderTeams();
   try{localStorage.setItem('dessine-moi',JSON.stringify({tier:S.tier,teams:S.teams,dur:S.dur}))}catch(e){}
 }
