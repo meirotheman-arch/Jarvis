@@ -50,7 +50,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp
 .idea svg{width:60%;height:60%}
 .idea:hover{background:#fff3b0}
 .sk{position:absolute;inset:8px;background:#fffdf6;border-radius:16px;border:3px dashed #cfc9b4;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:6px;padding:16px 18px;text-align:center;z-index:2;animation:pop .25s ease;cursor:pointer}
-.sk h3{margin:0;font:400 clamp(17px,3vw,22px)/1.2 "Bowlby One",sans-serif}
+.sk h3{margin:0;font:700 clamp(18px,3.2vw,24px)/1.2 Fredoka,sans-serif;letter-spacing:-.01em}
 .sk h3 small{display:block;font:600 14px Fredoka,sans-serif;color:#666;margin-bottom:4px}
 .sk svg{width:100%;height:100%}
 .sk p{margin:0;font-size:14px;color:#666}
@@ -58,6 +58,10 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp
 .sk .tip{font-size:clamp(15px,4.2cqi,19px);line-height:1.35;color:#151515;font-weight:500;text-wrap:balance}
 .sk .tip.cons{color:var(--TJ);font-weight:700}
 .skbulb{display:grid;place-items:center;min-height:0}
+.omx{display:flex;align-items:center;justify-content:center;gap:4%;min-height:0;height:100%;padding:4px 0}
+.sk .omx svg{width:auto;height:58%;max-width:34%;flex:none}
+.sk .omx svg:first-child{height:88%;max-width:50%}
+.sk .omx.n1 svg{height:92%;max-width:80%}
 .skbulb svg{width:min(40%,120px);height:auto}
 .word .cons{color:var(--TJ);font-weight:700;display:block!important}
 @keyframes pop{from{transform:scale(.92);opacity:0}}
@@ -222,7 +226,7 @@ h1 span{transform:none;border-radius:10px;padding:0 .3em;font-weight:700}
     </div>
   </aside>
 </main>
-<footer>Jeu de dessin inspiré des jeux de société des années 90 · trois niveaux, un conseil de dessin pour chaque mot, avec des héros et objets récents (repérés « nouveau »).</footer>
+<footer>Jeu de dessin inspiré des jeux de société des années 90 · trois niveaux, un conseil et un schéma pour chaque mot · illustrations <a href="https://openmoji.org">OpenMoji</a> (CC BY-SA 4.0), avec des héros et objets récents (repérés « nouveau »).</footer>
 <script>
 {
 const CATS=[
@@ -350,11 +354,16 @@ function render(){
   renderTeams();
   save();
 }
+let OMD=null,omp=null;
+function loadOM(){return omp||(omp=fetch('croquis.json').then(r=>r.ok?r.json():null).then(d=>{OMD=d;return d}).catch(()=>{omp=null;return null}))}
 function skPanel(){
   const r=S.sk&&S.card.find(x=>x.k===S.sk); if(!r)return '';
   const w=r.w.replace(/^\*/,'');
-  const pic=sketchSvg(w)||`<div class="skbulb">${BULB}</div>`;
-  return `<div class="sk" id="skp" role="dialog" aria-label="Conseil de dessin"><h3><small>Un conseil pour dessiner</small>${esc(w)}</h3>${pic}<p class="tip">${esc(r.tip||'Commence par la forme la plus simple, puis ajoute un détail qui fait la différence.')}</p>${r.cons?`<p class="tip cons">Défi : ${esc(r.cons)}</p>`:''}<p>Touchez pour fermer.</p></div>`;
+  let pic=sketchSvg(w);
+  if(!pic){const om=OMD&&OMD.w[w];
+    if(om)pic=`<div class="omx n${om.length}">`+om.map(h=>`<svg viewBox="0 0 72 72" aria-hidden="true">${OMD.s[h]}</svg>`).join('')+'</div>';
+    else{pic=`<div class="skbulb">${BULB}</div>`;if(!OMD)loadOM().then(()=>{if(S.sk)render()})}}
+  return `<div class="sk" id="skp" role="dialog" aria-label="Conseil de dessin"><h3><small>Une idée pour dessiner</small>${esc(w)}</h3>${pic}<p class="tip">${esc(r.tip||'Commence par la forme la plus simple, puis ajoute un détail qui fait la différence.')}</p>${r.cons?`<p class="tip cons">Défi : ${esc(r.cons)}</p>`:''}<p>Touchez pour fermer.</p></div>`;
 }
 function save(){try{localStorage.setItem('dessine-moi',JSON.stringify({tier:S.tier,players:S.players,dur:S.dur,turn:S.turn}))}catch(e){}}
 const GOAL=15;
@@ -445,6 +454,7 @@ $('undo').addEventListener('click',()=>{const l=S.log.pop();if(l){S.players[l[0]
 $('zero').addEventListener('click',()=>{S.players.forEach(p=>p.p=0);S.log=[];render()});
 window.claude?.hot?.snapshot?.(()=>S);
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+setTimeout(loadOM,1500);
 }
 </script>
 </body>
