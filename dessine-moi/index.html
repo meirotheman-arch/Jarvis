@@ -42,7 +42,7 @@ main{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp
 .row.dim{opacity:.45}
 .tag{display:grid;place-items:center;aspect-ratio:1;border-radius:clamp(8px,2.4cqi,12px);background:var(--c);color:#fff;font:400 clamp(15px,5.4cqi,26px)/1 "Bowlby One",sans-serif;border:3px solid #151515;text-shadow:2px 2px 0 #151515}
 .tag.P{color:#151515;text-shadow:none}
-.word{font-weight:700;font-size:clamp(14px,4.4cqi,24px);line-height:1.18;text-wrap:balance;overflow-wrap:break-word;hyphens:auto}
+.word{font-weight:700;font-size:clamp(14px,4.4cqi,24px);line-height:1.18;text-wrap:balance;overflow-wrap:break-word;hyphens:manual}
 .word small{display:block;font-weight:500;font-size:13px;line-height:1.2;color:#777;margin-top:2px}
 .new{display:inline-block;font-size:10px;line-height:1.5;font-weight:700;background:#151515;color:#fff;border-radius:5px;padding:0 5px;vertical-align:middle;margin-left:5px;position:relative;top:-1px;white-space:nowrap}
 .row{grid-template-columns:clamp(40px,13cqi,64px) minmax(0,1fr) auto}
@@ -82,18 +82,11 @@ aside{display:grid;gap:18px}
 .legend i{width:22px;height:22px;border-radius:6px;border:2px solid #151515;flex:none}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) clamp(86px,19%,130px);gap:clamp(12px,2.5vw,26px);width:100%;max-width:var(--w);align-items:stretch}
 .glass{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
-.hg{border:0;background:none;padding:0;width:72%;height:clamp(78px,13vw,140px);display:block;flex:none}
-.hg svg{width:100%;height:100%;display:block;overflow:visible}
-.hg.flip svg{animation:turn .55s ease}
 @keyframes turn{from{transform:rotate(-180deg)}to{transform:rotate(0)}}
-.hg.end svg{animation:wob .5s ease 3}
 .sand{fill:#f2b632;transition:fill .3s}
 .low .sand{fill:var(--TJ)}
-.stream{stroke:#f2b632;stroke-width:3;stroke-dasharray:4 4;animation:fall .4s linear infinite;opacity:0}
-.low .stream{stroke:var(--TJ)}
-.run .stream{opacity:1}
 @keyframes fall{to{stroke-dashoffset:-8}}
-.secs{font:400 clamp(24px,4vw,34px)/1 "Bowlby One",sans-serif;font-variant-numeric:tabular-nums}
+.secs{font:400 clamp(28px,5vw,42px)/1 "Bowlby One",sans-serif;font-variant-numeric:tabular-nums}
 .end .secs,.secs.end{color:var(--TJ)}
 .tbtn{width:100%;border:3px solid #151515;background:var(--D);color:#fff;border-radius:12px;min-height:42px;font-weight:700;font-size:16px;box-shadow:3px 3px 0 #151515}
 .tbtn.on{background:var(--A)}
@@ -126,11 +119,11 @@ aside{display:grid;gap:18px}
 .link{border:0;background:none;text-decoration:underline;padding:8px 4px;font-weight:600;min-height:44px}
 footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 28px;font-size:13px;color:color-mix(in srgb,var(--ink) 60%,transparent)}
 @media(max-width:900px),(orientation:portrait) and (max-width:1100px){main{grid-template-columns:minmax(0,1fr)}aside{width:100%;max-width:var(--w,760px);margin:auto}}
-@media(min-width:700px) and (orientation:portrait){.duo{grid-template-columns:minmax(0,1fr) 150px}.hg{height:170px}.die3{width:70px;height:70px;font-size:34px}.ico{width:46px;height:46px}}
+@media(min-width:700px) and (orientation:portrait){.duo{grid-template-columns:minmax(0,1fr) 150px}.die3{width:70px;height:70px;font-size:34px}.ico{width:46px;height:46px}}
 @media(min-width:700px){.pl output{font-size:26px}.pl .plus{min-height:40px;font-size:15px}.turn p{font-size:18px}}
 @media(max-width:520px){.ages{display:grid;grid-template-columns:repeat(auto-fit,minmax(58px,1fr));width:100%;border-radius:16px;gap:2px}.ages button{padding:8px 2px;font-size:13px}.front .foot{display:none}}
 
-@media(prefers-reduced-motion:reduce){.flip{transition:none}.sk,.die3.roll,.hg.flip svg,.hg.end svg,.stream{animation:none}}
+@media(prefers-reduced-motion:reduce){.flip{transition:none}.sk,.die3.roll,{animation:none}}
 </style>
 </head>
 <body>
@@ -161,24 +154,6 @@ footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 28px;font-size:13px;
         </div>
       </div>
       <div class="glass" id="glass">
-        <button class="hg" id="hg" aria-label="Retourner le sablier">
-          <svg viewBox="0 0 100 210" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-            <defs>
-              <clipPath id="cTop"><path d="M22 22 H78 C78 62 56 88 52 104 H48 C44 88 22 62 22 22Z"/></clipPath>
-              <clipPath id="cBot"><path d="M48 106 H52 C56 122 78 148 78 188 H22 C22 148 44 122 48 106Z"/></clipPath>
-              <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".5" stop-color="#fff" stop-opacity=".08"/><stop offset="1" stop-color="#9ad" stop-opacity=".25"/></linearGradient>
-            </defs>
-            <rect class="sand" id="sTop" x="0" y="40" width="100" height="70" clip-path="url(#cTop)"/>
-            <rect class="sand" id="sBot" x="0" y="188" width="100" height="0" clip-path="url(#cBot)"/>
-            <line class="stream" id="stream" x1="50" y1="104" x2="50" y2="186"/>
-            <path d="M22 20 H78 C78 62 56 88 52 105 C56 122 78 148 78 190 H22 C22 148 44 122 48 105 C44 88 22 62 22 20Z" fill="url(#gl)" stroke="var(--line)" stroke-width="3.5" stroke-linejoin="round"/>
-            <path d="M30 34 C31 56 40 72 46 84" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-            <rect x="8" y="6" width="84" height="15" rx="5" fill="var(--TJ)" stroke="#151515" stroke-width="3.5"/>
-            <rect x="8" y="189" width="84" height="15" rx="5" fill="var(--TJ)" stroke="#151515" stroke-width="3.5"/>
-            <rect x="11" y="20" width="6" height="170" fill="var(--O)" stroke="#151515" stroke-width="3"/>
-            <rect x="83" y="20" width="6" height="170" fill="var(--O)" stroke="#151515" stroke-width="3"/>
-          </svg>
-        </button>
         <div style="display:grid;gap:8px;width:100%;justify-items:center">
           <div class="secs" id="secs">60</div>
           <button class="tbtn" id="tgo">Go !</button>
@@ -189,7 +164,7 @@ footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 28px;font-size:13px;
           <button class="die3" id="cube" aria-label="Lancer le dé" title="Lancer le dé"><span id="dface">?</span></button>
         </div>
         <div class="tools">
-          <button class="ico go" id="draw" aria-label="Nouvelle carte" title="Nouvelle carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="3" width="12" height="16" rx="2"/><path d="M4 7v12a2 2 0 0 0 2 2h9M14 8v6M11 11h6"/></svg></button>
+          <button class="ico go" id="draw" aria-label="Nouvelle carte" title="Nouvelle carte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.5 3v4.2h-4.2M5.5 21v-4.2h4.2"/></svg></button>
           <button class="ico" id="hide" aria-label="Cacher la carte" title="Cacher la carte"></button>
         </div>
       </div>
@@ -204,7 +179,7 @@ footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 28px;font-size:13px;
   <aside>
     <div class="panel">
       <h2>Comment jouer</h2>
-      <p class="rules">Écrivez les initiales des joueurs dans les cases sous la carte (jusqu’à 6). Le joueur entouré dessine : il regarde la carte seul (l’œil la cache), touche le <b>dé</b> près du sablier, puis lance le temps. La <b>couleur</b> du dé donne la ligne à dessiner, son <b>chiffre</b> les points gagnés par celui qui trouve : touchez son <b>+</b>. Les <b>lampes</b> donnent un conseil pour dessiner chaque mot. La ligne rouge <b>!</b> est un <b>défi</b> : on dessine avec une contrainte (les yeux fermés, sans lever le crayon…) et les points sont doublés. La carte rouge passe au joueur suivant. Premier à 15 points : gagné ! Pas de lettres, pas de chiffres, pas de paroles.</p>
+      <p class="rules">Touchez un <b>+</b> sous la carte pour ajouter un joueur et écrivez ses initiales (jusqu’à 6). Le joueur entouré dessine : il regarde la carte seul (l’œil la cache), puis lance le chrono. Celui qui trouve touche son <b>+1</b>. Les <b>lampes</b> donnent un conseil pour dessiner chaque mot ; la ligne rouge <b>!</b> est un <b>défi</b> (les yeux fermés, sans lever le crayon…). Les deux flèches rouges tirent une nouvelle carte et passent au joueur suivant. Premier à 15 points : gagné ! Le <b>dé</b> sert si vous jouez sur un plateau : le chiffre pour avancer, la couleur pour la ligne à dessiner. Pas de lettres, pas de chiffres, pas de paroles.</p>
       <div class="legend" id="legend"></div>
       <button class="link" id="zero">Remettre les scores à zéro</button>
     </div>
@@ -351,7 +326,8 @@ function turnText(){
   if(w>=0)return `<b>${esc(S.players[w].i)}</b> gagne avec ${S.players[w].p} points !`;
   const c=S.players[S.turn];
   if(!c||!c.i)return 'Écrivez les initiales des joueurs.';
-  return `Au tour de <b>${esc(c.i)}</b> de dessiner`+(S.pts?` · ${S.pts} pt${S.pts>1?'s':''} en jeu`+(S.hit==='TJ'?' (défi : points doublés)':''):'');
+  const h=CATS.find(x=>x.k===S.hit);
+  return `Au tour de <b>${esc(c.i)}</b> de dessiner`+(h?` · ligne ${h.lab}`:'');
 }
 function renderTeams(){
   const n=S.pts||1;
@@ -364,10 +340,10 @@ function paintDie(k,n){
   const c=CATS.find(x=>x.k===k), d=$('cube');
   $('dface').textContent=n||(c?c.lab:'?');
   d.style.background=c?c.c:'';d.style.color=c?(k==='P'?'#151515':'#fff'):'';
-  d.setAttribute('aria-label',c?`Dé : ${n?n+' points, ':''}couleur ${c.name}. Relancer`:'Lancer le dé');
+  d.setAttribute('aria-label',c?`Dé : ${n?n+', ':''}${c.name}. Relancer`:'Lancer le dé');
 }
 function setHit(k,n){
-  S.hit=k;S.pts=n?(k==='TJ'?n*2:n):null;
+  S.hit=k;S.pts=null;
   paintDie(k,n);
   render();
 }
@@ -383,29 +359,27 @@ let tick=null,left=0;
 function showTime(){
   const f=Math.max(0,left/S.dur), g=$('glass');
   $('secs').textContent=left>=60?Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):left;
-  const top=104-f*66; $('sTop').setAttribute('y',top); $('sTop').setAttribute('height',110-top);
-  const bot=188-(1-f)*58; $('sBot').setAttribute('y',bot); $('sBot').setAttribute('height',188-bot+1);
-  $('stream').setAttribute('y2',bot);
   g.classList.toggle('low',left<=10&&left<S.dur);
   g.classList.toggle('run',!!tick&&left>0);
 }
-function resetTimer(){clearInterval(tick);tick=null;left=S.dur;$('hg').classList.remove('end');$('secs').classList.remove('end');$('tgo').textContent='Go !';$('tgo').classList.remove('on');showTime();
+function resetTimer(){clearInterval(tick);tick=null;left=S.dur;$('secs').classList.remove('end');$('secs').classList.remove('end');$('tgo').textContent='Go !';$('tgo').classList.remove('on');showTime();
   $('durv').textContent=S.dur+' s';$('dur').setAttribute('aria-label','Durée : '+S.dur+' secondes. Changer')}
 function ding(){try{beep=beep||new (window.AudioContext||window.webkitAudioContext)();[0,.18,.36].forEach(d=>{const o=beep.createOscillator(),g=beep.createGain();o.frequency.value=880;o.connect(g);g.connect(beep.destination);g.gain.setValueAtTime(.2,beep.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,beep.currentTime+d+.15);o.start(beep.currentTime+d);o.stop(beep.currentTime+d+.16)})}catch(e){}}
 function toggleTimer(){
   try{beep=beep||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
   if(tick){clearInterval(tick);tick=null;$('tgo').textContent='Reprendre';$('tgo').classList.remove('on');showTime();return}
-  if(left<=0||left===S.dur){resetTimer();const h=$('hg');h.classList.remove('flip');void h.offsetWidth;h.classList.add('flip')}
+  if(left<=0||left===S.dur){resetTimer();const h=$('secs');h.classList.remove('flip');void h.offsetWidth;h.classList.add('flip')}
   $('tgo').textContent='Pause';$('tgo').classList.add('on');
-  tick=setInterval(()=>{left--;showTime();if(left<=0){clearInterval(tick);tick=null;showTime();$('hg').classList.add('end');$('secs').classList.add('end');$('tgo').textContent='Encore';$('tgo').classList.remove('on');ding()}},1000);
+  tick=setInterval(()=>{left--;showTime();if(left<=0){clearInterval(tick);tick=null;showTime();$('secs').classList.add('end');$('secs').classList.add('end');$('tgo').textContent='Encore';$('tgo').classList.remove('on');ding()}},1000);
   showTime();
 }
 function start(d){
   let saved={};try{saved=JSON.parse(localStorage.getItem('dessine-moi')||'{}')}catch(e){}
   delete saved.teams;
-  S=Object.assign({tier:'normal',players:[{i:'LÉA',p:4},{i:'TOM',p:2},{i:'MD',p:5},{i:'JU',p:0},{i:'',p:0},{i:'',p:0}],turn:0,log:[],dur:60,n:0,hidden:false,hit:null,card:null},saved,d||{});
+  S=Object.assign({tier:'normal',players:[0,1,2,3,4,5].map(()=>({i:'',p:0})),turn:0,log:[],dur:60,n:0,hidden:false,hit:null,card:null},saved,d||{});
   if(!Array.isArray(S.players)||S.players.length!==6)S.players=[0,1,2,3,4,5].map(()=>({i:'',p:0}));
   if(!Array.isArray(S.log))S.log=[];
+  if(S.players.slice(0,4).map(x=>x.i).join()==='LÉA,TOM,MD,JU'){S.players=[0,1,2,3,4,5].map(()=>({i:'',p:0}));S.turn=0;S.log=[]}
   if(!W[S.tier])S.tier='normal';
   if(S.card&&!S.card.every(r=>W[S.tier]&&'tip' in r))S.card=null;
   if(!S.card)newCard();else render();
@@ -423,7 +397,6 @@ $('cube').addEventListener('click',roll);
 $('legend').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setHit(b.dataset.k)});
 $('dur').addEventListener('click',()=>{S.dur={30:60,60:90,90:30}[S.dur]||60;resetTimer();render()});
 $('tgo').addEventListener('click',toggleTimer);
-$('hg').addEventListener('click',toggleTimer);
 $('treset').addEventListener('click',resetTimer);
 $('players').addEventListener('click',e=>{const b=e.target.closest('.plus');if(!b)return;const i=+b.dataset.i,n=S.pts||1;S.players[i].p+=n;S.log.push([i,n]);S.pts=null;render()});
 $('players').addEventListener('input',e=>{const m=e.target.id.match(/^pi(\d+)$/);if(!m)return;const i=+m[1],p=S.players[i],was=!!p.i;p.i=e.target.value.trim().toUpperCase();
