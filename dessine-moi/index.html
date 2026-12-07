@@ -125,6 +125,43 @@ footer{max-width:1240px;margin:auto;padding:0 max(4vw,16px) 28px;font-size:13px;
 
 @media(prefers-reduced-motion:reduce){.flip{transition:none}.sk,.die3.roll,{animation:none}}
 </style>
+<style>
+/* Version A — épurée : même disposition, traits fins, ombres douces, sans contours noirs */
+:root{--bg:light-dark(#ffffff,#141416);--soft:light-dark(#f5f3ee,#1f1f24);--line:light-dark(#1d1d1f,#f2f2f5)}
+body{font-family:Fredoka,system-ui,sans-serif}
+.stripes{height:6px}
+h1{font:700 clamp(28px,4.4vw,40px)/1 Fredoka,sans-serif;letter-spacing:-.02em}
+h1 span{transform:none;border-radius:10px;padding:0 .3em;font-weight:700}
+.ages{background:var(--soft);padding:4px}
+.ages button{font-weight:600}
+.face{border:1px solid light-dark(#e7e3da,#2c2c33);box-shadow:0 14px 34px rgba(20,20,30,.10),0 2px 6px rgba(20,20,30,.06);border-radius:24px}
+.front{background:#fff}
+.row{border-top:1px solid #f0ede6;border-radius:14px}
+.row.hit{background:color-mix(in srgb,var(--c) 14%,#fff)}
+.tag{border:0;text-shadow:none;font:700 clamp(15px,5.4cqi,24px)/1 Fredoka,sans-serif;border-radius:12px}
+.word{font-weight:600;color:#1d1d1f}
+.word small{color:#8a877f}
+.idea{border:0;box-shadow:none;background:#f5f3ee}
+.new{background:#1d1d1f;border-radius:999px;padding:0 7px}
+.secs{font:700 clamp(30px,5vw,44px)/1 Fredoka,sans-serif;letter-spacing:-.02em}
+.tbtn{border:0;box-shadow:none;border-radius:999px;font-weight:600}
+.ico{border:0;box-shadow:none;background:var(--soft);color:var(--ink);border-radius:14px}
+.ico.go{background:var(--TJ);color:#fff}
+.die3{border:0;box-shadow:0 6px 16px rgba(20,20,30,.14);border-radius:16px;font:700 28px/1 Fredoka,sans-serif}
+.die3:not([style*=background]){background:var(--soft);color:var(--ink)}
+.pl{background:var(--bg);border:1px solid light-dark(#e7e3da,#2c2c33);border-top:4px solid var(--c);border-radius:14px}
+.pl.on{box-shadow:0 8px 18px rgba(20,20,30,.12);border-color:var(--c);transform:translateY(-2px);background:color-mix(in srgb,var(--c) 10%,var(--bg))}
+.pl.on::after{display:none}
+.pl output{font:700 22px/1.1 Fredoka,sans-serif}
+.pl .plus{border:0;background:var(--soft);border-radius:10px;font-weight:600}
+.panel{background:var(--soft);border-radius:22px}
+.panel h2{font:700 21px/1.1 Fredoka,sans-serif}
+.turn b{font-family:Fredoka,sans-serif;font-weight:700}
+.seal{border:0;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.seal b{font-family:Fredoka,sans-serif;font-weight:700}
+.row.dim{opacity:.55}
+.legend i{border:0;border-radius:7px}
+</style>
 </head>
 <body>
 <div class="stripes"></div>
